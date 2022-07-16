@@ -15,6 +15,7 @@ namespace SWLOR.Game.Server.Feature.PerkDefinition
             Touch();
             Abilities();
             StarshipBlueprints();
+            SpeederBlueprints();
             EngineeringEquipment();
             EnhancementBlueprints();
 
@@ -145,7 +146,41 @@ namespace SWLOR.Game.Server.Feature.PerkDefinition
                 .RequirementSkill(SkillType.Engineering, 40)
                 .GrantsFeat(FeatType.StarshipBlueprints5);
         }
+        private void SpeederBlueprints()
+        {
+            _builder.Create(PerkCategoryType.Engineering, PerkType.SpeederBlueprints)
+                .Name("Speeder Blueprints")
 
+                .AddPerkLevel()
+                .Description("Grants access to tier 1 Speeder blueprints.")
+                .Price(2)
+                .GrantsFeat(FeatType.SpeederBlueprints1)
+                .RequirementSkill(SkillType.Engineering, 10)
+
+                .AddPerkLevel()
+                .Description("Grants access to tier 2 Speeder blueprints.")
+                .Price(2)
+                .RequirementSkill(SkillType.Engineering, 20)
+                .GrantsFeat(FeatType.SpeederBlueprints2)
+
+                .AddPerkLevel()
+                .Description("Grants access to tier 3 Speeder blueprints.")
+                .Price(2)
+                .RequirementSkill(SkillType.Engineering, 30)
+                .GrantsFeat(FeatType.SpeederBlueprints3)
+
+                .AddPerkLevel()
+                .Description("Grants access to tier 4 Speeder blueprints.")
+                .Price(3)
+                .RequirementSkill(SkillType.Engineering, 40)
+                .GrantsFeat(FeatType.SpeederBlueprints4)
+
+                .AddPerkLevel()
+                .Description("Grants access to tier 5 Speeder blueprints.")
+                .Price(3)
+                .RequirementSkill(SkillType.Engineering, 50)
+                .GrantsFeat(FeatType.SpeederBlueprints5);
+        }
 
         private void EngineeringEquipment()
         {

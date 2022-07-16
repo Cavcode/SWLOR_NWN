@@ -90,8 +90,13 @@ namespace SWLOR.Game.Server.Service.CraftService
         Crafting = 40,
         [RecipeCategory("Enhancement", true)]
         Enhancement = 41,
+<<<<<<< Updated upstream
         [RecipeCategory("Saberstaff", true)]
         Saberstaff = 42,
+=======
+        [RecipeCategory("Speeder", true)]
+        Speeder = 42,
+>>>>>>> Stashed changes
     }
 
     public class RecipeCategoryAttribute : Attribute

@@ -1811,5 +1811,10 @@ namespace SWLOR.Game.Server.Core.NWScript.Enum
         Doublehand5 = 1843,
         Furor = 1844,
 
+        SpeederBlueprints1 = 1845,
+        SpeederBlueprints2 = 1846,
+        SpeederBlueprints3 = 1847,
+        SpeederBlueprints4 = 1848,
+        SpeederBlueprints5 = 1849
     }
 }

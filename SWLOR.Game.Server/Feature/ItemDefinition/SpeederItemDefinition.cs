@@ -22,7 +22,7 @@ namespace SWLOR.Game.Server.Feature.ItemDefinition
         /// </summary>
         private void Speeder()
         {
-            _builder.Create("speeder")
+            _builder.Create("speeder_ma9000")
                 .Delay(2f)
                 .PlaysAnimation(Animation.LoopingGetMid)
                 .ApplyAction((user, item, target, location) =>
@@ -44,7 +44,7 @@ namespace SWLOR.Game.Server.Feature.ItemDefinition
                     }
                     else
                     {
-                        SetCreatureTailType(Core.NWScript.Enum.Creature.TailType.SpeederBike, user);
+                        SetCreatureTailType(Core.NWScript.Enum.Creature.TailType.SwoopBike, user);
                         SetPhenoType(PhenoType.SpeederBike, user);
                         CreaturePlugin.SetMovementRate(user, MovementRate.DMFast);
                         SendMessageToPC(user, "You mount your speeder.");

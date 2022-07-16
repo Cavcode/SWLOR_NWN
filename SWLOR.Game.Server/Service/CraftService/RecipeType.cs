@@ -940,5 +940,11 @@
         StarshipEnhancementThermalDamage5 = 3388,
         StarshipEnhancementThermalDefense5 = 3389,
         ModuleEnhancementModuleBonus5 = 3390,
+
+        MagneticAirmaster9000 = 3391,
+        DravlaafbusMkVIII = 3392,
+        Shaasicbus = 3393,
+        Bloubletrain = 3394,
+        TheAegis = 3395,
     }
 }
