@@ -21,9 +21,18 @@ public static class Mount
     private static readonly Dictionary<uint, MountRiderState> Riders = new();
     private static readonly Dictionary<uint, DateTime> LastHail = new();
     private static readonly string[] Locomotion =
-    { "pause1", "pause2", "pauseturn", "walk", "run", "runfl", "runfr", "cwalkf", "cwalkb", "cwalkl", "cwalkr" };
+    {
+        "pause1", "pause2", "pausebrd", "pausepsn", "pausesh", "pausetrd", "pauseturn",
+        "pausewalkl", "pausewalkr", "pausewalkfl", "pausewalkfr", "walk", "run", "runfl", "runfr",
+        "walkinj", "walkdead", "cwalkf", "cwalkb", "cwalkl", "cwalkr", "cturnr",
+        "1hreadyl", "1hreadyr", "2hreadyl", "2hreadyr", "2wreadyl", "2wreadyr", "nwreadyl", "nwreadyr",
+        "plreadyl", "plreadyr", "listen", "hturnl", "hturnr"
+    };
     private static readonly string[] CarryOverlays =
-    { "walk_swordr", "run_swordr", "walk_swordl", "run_swordl", "xbowr", "plpause1", "torchl" };
+    {
+        "walk_swordr", "run_swordr", "walk_swordl", "run_swordl", "walk_bowl", "run_bowl",
+        "walk_shieldl", "run_shieldl", "xbowr", "plpause1", "torchl"
+    };
 
     public static bool Enabled => GetLocalBool(GetModule(), EnabledVariable);
     public static bool IsMounted(uint rider) => Riders.TryGetValue(rider, out var state) && state.Mounted;
@@ -116,8 +125,8 @@ public static class Mount
         foreach (var source in Locomotion)
         {
             state.PriorMappings[source] = mappings.TryGetValue(source, out var prior) ? prior : string.Empty;
-            state.OwnedMappings[source] = "sit";
-            ReplaceObjectAnimation(rider, source, "sit");
+            state.OwnedMappings[source] = MountChassis.RiderAnimation;
+            ReplaceObjectAnimation(rider, source, MountChassis.RiderAnimation);
         }
         foreach (var source in CarryOverlays)
         {

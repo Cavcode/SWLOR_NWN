@@ -6,6 +6,7 @@ namespace SWLOR.Game.Server.Service.MountService;
 public static class MountChassis
 {
     public const string Scout = "scout";
+    public const string RiderAnimation = "sw_speeder";
     public const VisualEffect ScoutVisualEffect = VisualEffect.DurSpeederScout;
 
     public static float ScoutScale(uint rider)
