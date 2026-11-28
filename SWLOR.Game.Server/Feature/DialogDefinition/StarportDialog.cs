@@ -37,6 +37,15 @@ namespace SWLOR.Game.Server.Feature.DialogDefinition
 
             page.Header = "Starport Menu\n\nWhat would you like to do?";
 
+            if (Mount.Enabled && GetResRef(GetArea(Owner)) == "velesinterior" && !GetIsDM(player))
+            {
+                page.AddResponse("Register a scout speeder [50,000 Credits]", () =>
+                {
+                    SendMessageToPC(player, Mount.Purchase(player));
+                    Close();
+                });
+            }
+
             if (!GetIsDM(player) && !GetIsDMPossessed(player))
             {
                 page.AddResponse("Manage Ships", () =>

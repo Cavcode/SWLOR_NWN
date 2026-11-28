@@ -264,6 +264,7 @@ namespace SWLOR.Game.Server.Service
             IConversationSession session,
             uint uiTarget = OBJECT_INVALID)
         {
+            Mount.Dismount(player);
             if (GetIsDMPossessed(player))
             {
                 if (uiTarget == OBJECT_INVALID)
