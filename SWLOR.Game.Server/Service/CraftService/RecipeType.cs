@@ -3641,5 +3641,9 @@ namespace SWLOR.Game.Server.Service.CraftService
         SwtorCabinetDisplayWide = 7498,
         SwtorCabinetDisplayStocked = 7499,
         StatueDarthFomoire = 7500,
+        SpeederUpgradeKit2 = 7501,
+        SpeederUpgradeKit3 = 7502,
+        SpeederUpgradeKit4 = 7503,
+        SpeederUpgradeKit5 = 7504,
     }
 }

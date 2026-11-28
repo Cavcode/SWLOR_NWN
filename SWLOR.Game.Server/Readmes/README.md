@@ -37,6 +37,7 @@ One line per guide. Rule guides are required reading before working in their are
 - [AbilityDefinitions.md](AbilityDefinitions.md): ability definitions in practice.
 - [DualWieldCombat.md](DualWieldCombat.md): dual-wield and double-weapon attack timing.
 - [Weather.md](Weather.md): the weather service.
+- [Mounts.md](Mounts.md): speeder licenses, crafted upgrades, movement rules, area flags, and staff-drawn regions.
 - [Deployment.md](Deployment.md): Docker, environments, monitoring.
 
 ## Content pipelines

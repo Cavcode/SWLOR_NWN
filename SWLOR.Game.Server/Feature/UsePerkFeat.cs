@@ -413,6 +413,7 @@ namespace SWLOR.Game.Server.Feature
             if (!Ability.IsFeatRegistered(feat))
                 return false;
 
+            Mount.InterruptForAction(activator);
             var ability = Ability.GetAbilityDetail(feat);
             if (skipNativeEvent)
                 EventsPlugin.SkipEvent();

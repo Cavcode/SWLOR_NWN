@@ -778,7 +778,7 @@ namespace SWLOR.Game.Server.Feature.GuiDefinition.ViewModel
                         new ArticleBlock("Resistances",
                             $"Fire, Poison, Electrical, Ice, Mind, Mobility, Trauma, and Disruption resistance stop at {Resistance.MaximumResistance - 1} percent for players. Only temporary immunity effects reach {Resistance.MaximumResistance} percent."),
                         new ArticleBlock("Attack Speed and Movement",
-                            $"Attack speed bonuses shorten your attack delay by at most {Combat.MaximumAttackDelayAdjustmentPercent} percent, and slows lengthen it by at most {Combat.MaximumAttackDelayAdjustmentPercent} percent. Movement speed stops at {(int)Math.Round(Stat.MaximumMovementSpeedMultiplier * 100)} percent of normal, or 100 percent while walking."),
+                            $"Attack speed bonuses shorten your attack delay by at most {Combat.MaximumAttackDelayAdjustmentPercent} percent, and slows lengthen it by at most {Combat.MaximumAttackDelayAdjustmentPercent} percent. Unmounted movement speed stops at {(int)Math.Round(Stat.MaximumMovementSpeedMultiplier * 100)} percent of the engine baseline, or 100 percent while walking. Licensed speeder tiers travel 10, 15, 20, 25, and 30 percent faster than ordinary unbuffed running, with a maximum engine factor of {Service.MountService.MountRules.MaximumMountedMultiplier}. Positive character movement bonuses do not stack with riding; slows and local riding caps still apply."),
                         new ArticleBlock("Combat Readiness",
                             $"Combat Readiness stops at {Stat.MaximumCombatReadinessPercent} percent."),
                         new ArticleBlock("Healing From Damage",

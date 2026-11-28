@@ -292,6 +292,8 @@ namespace SWLOR.Game.Server.Entity
         public Dictionary<GuiWindowType, GuiRectangle> WindowGeometries { get; set; }
         public List<ExtraHotbar> ExtraHotbars { get; set; } = new();
         public Dictionary<CurrencyType, int> Currencies { get; set; }
+        public int SpeederTier { get; set; }
+        public string SpeederChassis { get; set; } = "scout";
         public float AppearanceScale { get; set; }
         public float HeadAppearanceScale { get; set; }
         // Null means no tint snapshot exists yet; an empty snapshot records cleared RGB overrides.

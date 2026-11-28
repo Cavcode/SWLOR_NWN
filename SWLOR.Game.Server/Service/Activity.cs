@@ -12,6 +12,7 @@ namespace SWLOR.Game.Server.Service
         /// <param name="type">The type of activity to assign.</param>
         public static void SetBusy(uint target, ActivityStatusType type)
         {
+            Mount.Dismount(target);
             SetLocalBool(target, "IS_BUSY", true);
             SetLocalInt(target, "BUSY_TYPE", (int)type);
         }

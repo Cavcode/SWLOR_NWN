@@ -34,7 +34,7 @@ namespace SWLOR.Game.Server.Service
         private const int FPPerWillpower = 3;
         private const int StaminaPerTwoMight = 3;
         private const float DefenseSkillMultiplier = 1.2f;
-        private const float DefaultPlayerMovementSpeedIncrease = 0.25f;
+        public const float DefaultPlayerMovementSpeedIncrease = 0.25f;
         private const float DefaultCompanionMovementSpeedIncrease = 0.25f;
         private const float DefaultNPCMovementSpeedIncrease = 0.30f;
         private const int MaximumNPCHitPoints = 30000;
@@ -1045,6 +1045,15 @@ namespace SWLOR.Game.Server.Service
 
             var isPlayer = GetIsPC(creature) && !GetIsDM(creature) && !GetIsDMPossessed(creature);
             var isWalking = IsWalkModeEnabled(creature);
+            if (isPlayer && Mount.TryGetTier(creature, out var mountTier))
+            {
+                var penalty = GetStatSources(creature, StatType.MovementSpeedPercentAdjustment)
+                    .Sum(source => Math.Min(0, source[StatType.MovementSpeedPercentAdjustment])) * .01f;
+                for (var effect = GetFirstEffect(creature); GetIsEffectValid(effect); effect = GetNextEffect(creature))
+                    if (GetEffectType(effect) == EffectTypeScript.MovementSpeedDecrease)
+                        penalty -= Math.Max(0, GetEffectInteger(effect, 0)) * .01f;
+                return MountService.MountRules.ResolveSpeed(mountTier, MountRegions.SpeedCap(creature), penalty, isWalking, false);
+            }
             var restoreMovementRate = GetLocalFloat(creature, WalkRestoreMovementRateVariable);
             var hasMovementRateRestore = restoreMovementRate > 0f;
             var baseMovementRate = hasMovementRateRestore

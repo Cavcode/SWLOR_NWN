@@ -327,7 +327,9 @@ public class PlayerGuideContentTests
         text.Should().Contain($"up to {Stat.MaximumDeflectionChanceCap} percent");
         text.Should().Contain($"Shield Deflection stops at {Stat.MaximumShieldDeflectionChance} percent");
         text.Should().Contain($"stop at {Resistance.MaximumResistance - 1} percent for players");
-        text.Should().Contain("Movement speed stops at 150 percent of normal");
+        text.Should().Contain("Unmounted movement speed stops at 150 percent of the engine baseline");
+        text.Should().Contain("maximum engine factor of 1.625");
+        text.Should().Contain("Positive character movement bonuses do not stack with riding");
         text.Should().Contain($"lasts at most {StatusEffect.MaximumHardCrowdControlDurationSeconds} seconds");
     }
 
